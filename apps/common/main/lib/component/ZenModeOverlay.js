@@ -11,6 +11,11 @@
  * to the exit button.
  */
 
+/**
+ * @typedef {import('common/main/lib/component/ZenModeOverlay').ZenModeOverlay} ZenModeOverlay
+ * @typedef {import('common/main/lib/component/ZenModeOverlay').ZenModeOverlayOptions} ZenModeOverlayOptions
+ */
+
 define([
     'common/main/lib/component/BaseView',
     'common/main/lib/component/Button',
@@ -18,7 +23,7 @@ define([
 ], function() {
     'use strict';
 
-    Common.UI.ZenModeOverlay = Common.UI.BaseView.extend({
+    Common.UI.ZenModeOverlay = Common.UI.BaseView.extend(/** @type {ZenModeOverlay & ThisType<ZenModeOverlay & UIViewBase<ZenModeOverlayOptions>>} */ ({
         className: 'zen-mode-overlay',
 
         initialize: function(options) {
@@ -106,7 +111,7 @@ define([
         onExitClick: function(e) {
             this.fireEvent('zenmode:exit', [this]);
         }
-    });
+    }));
 
     return Common.UI.ZenModeOverlay;
 });

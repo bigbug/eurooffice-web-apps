@@ -20,8 +20,13 @@
  *   'zenmode:changed' - status: broadcast after Zen mode was entered (true) or left (false)
  */
 
+/**
+ * @typedef {import('common/main/lib/controller/ZenMode').ZenModeController} ZenModeController
+ */
+
+// @ts-ignore: load-order guard; the type of the global 'Common' comes from types/globals.d.ts
 if (Common === undefined)
-    var Common = {};
+    var Common = /** @type {CommonGlobal} */ ({});
 Common.Controllers = Common.Controllers || {};
 
 define([
@@ -32,10 +37,10 @@ define([
     'common/main/lib/util/Shortcuts',
     'common/main/lib/component/ZenModeOverlay',
     'common/main/lib/util/ScreenReaderHelper'
-], function (core, $, _, Backbone) {
+], /** @param {JQueryStatic} $ */ function (core, $, _, Backbone) {
     'use strict';
 
-    Common.Controllers.ZenMode = Backbone.Controller.extend(_.extend({
+    Common.Controllers.ZenMode = Backbone.Controller.extend(_.extend(/** @type {ZenModeController & ThisType<ZenModeController & BackboneControllerBase>} */ ({
         initialize: function() {
             this._isZenMode = false;
             this._overlay = undefined;
@@ -296,7 +301,7 @@ define([
             e.stopPropagation();
         }
 
-    }, Common.Controllers.ZenMode || {}));
+    }), Common.Controllers.ZenMode || {}));
 
     return Common.Controllers.ZenMode;
 });
